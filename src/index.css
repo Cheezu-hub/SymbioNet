@@ -1,0 +1,65 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Poppins:wght@500;600;700;800&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { scroll-behavior: smooth; }
+
+body {
+  background-color: #F8FAFC;
+  color: #1F2937;
+  font-family: 'Inter', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 { font-family: 'Poppins', sans-serif; }
+
+@layer components {
+  .btn-primary {
+    @apply bg-primary text-white px-6 py-3 rounded-lg font-medium transition-all duration-200 hover:bg-[#196878] hover:shadow-lg active:scale-[0.98] inline-flex items-center justify-center gap-2;
+  }
+  .btn-accent {
+    @apply bg-accent text-white px-6 py-3 rounded-lg font-medium transition-all duration-200 hover:bg-[#219a52] hover:shadow-lg active:scale-[0.98] inline-flex items-center justify-center gap-2;
+  }
+  .btn-outline {
+    @apply border border-gray-200 text-secondary px-6 py-3 rounded-lg font-medium transition-all duration-200 hover:bg-gray-50 hover:border-gray-300 active:scale-[0.98] inline-flex items-center justify-center gap-2 bg-white;
+  }
+  .card {
+    @apply bg-white rounded-xl shadow-sm border border-gray-100 transition-all duration-200 hover:shadow-md;
+  }
+  .input {
+    @apply w-full px-4 py-2.5 border border-gray-200 rounded-lg focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary transition-all duration-150 bg-white text-textMain placeholder-gray-400 text-sm;
+  }
+  .label {
+    @apply block text-sm font-medium text-textSec mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center px-2.5 py-1 rounded-full text-xs font-semibold;
+  }
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #f1f5f9; }
+::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 4px; }
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes countUp {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+
+.anim-fade-up { animation: fadeUp 0.55s ease forwards; }
+.anim-fade-up-1 { animation: fadeUp 0.55s 0.1s ease forwards; opacity: 0; }
+.anim-fade-up-2 { animation: fadeUp 0.55s 0.2s ease forwards; opacity: 0; }
+.anim-fade-up-3 { animation: fadeUp 0.55s 0.3s ease forwards; opacity: 0; }
+.anim-fade-up-4 { animation: fadeUp 0.55s 0.4s ease forwards; opacity: 0; }
+.anim-fade-in { animation: fadeIn 0.4s ease forwards; }
+.anim-count { animation: countUp 0.6s ease forwards; }
